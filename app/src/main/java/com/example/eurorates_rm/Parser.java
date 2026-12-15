@@ -20,17 +20,14 @@ public class Parser {
             DocumentBuilder builder = factory.newDocumentBuilder();
             Document document = builder.parse(data);
 
-            NodeList nodes = document.getElementsByTagName("Cube");
-
+            NodeList nodes = document.getElementsByTagName("item");
             for (int i = 0; i < nodes.getLength(); i++) {
                 Element element = (Element) nodes.item(i);
-                if (element.hasAttribute("currency")) {
-                    String currency = element.getAttribute("currency");
-                    String rate = element.getAttribute("rate");
-
-                    currencies.add(currency + " - " + rate);
-                }
+                String currency = element.getElementsByTagName("targetCurrency").item(0).getTextContent();
+                String rate = element.getElementsByTagName("exchangeRate").item(0).getTextContent();
+                currencies.add(currency + " - " + rate);
             }
+
         } catch (Exception e) {
             Log.e("Parser", "Error parsing data", e);
         }
